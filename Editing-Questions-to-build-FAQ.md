@@ -42,4 +42,14 @@ Channel: sig-release
 Q: Which target platforms (PS, Xbox, Switch, Mac, Linux etc.) are supported?
 A: The current release is a Developer Preview and is focused on Windows PC. Future platform information will be released at a later date.
 
+Channel: General
+
+Q: Is there large world support in O3DE?
+
+A: Several foundational pieces needed are available such as asset streaming and build time processing of prefabs, but out of the box there's no functionality available that ties these pieces together to support large worlds yet. 
+
+Q:  Is there work going on towards large world support?
+
+It's a feature that has been requested and on the AWS side there are several groups eager to work on parts of this such as large scale terrain, so there are definitely plans. Whether those plans will be worked on in the near future is something that the community will now drive though.
+
 ```
