@@ -141,4 +141,36 @@ Q: What's your purpose of Foward+ pipeline?  Is it because the consideration of 
 A: The main considerations were support of wide variety of platform while maintaining high visual quality, high frame rate and (a constraint due to that) slim GBuffer.  Carrying a full blown GBuffer that can properly support what we targeted as enhance surfaces (for example BSDF with clear coat, skin etc..) would have been quite heavy on the GBuffer side or leading to other restrictions.   The slim GBuffer was originally generated to support second pass of IBL and provide minimal data required by the post effect passes.
 An example of where this come to affect is the use of clear coat - to support it via a GBuffer would require at least two more channels (passing the coefficients for another lobe) that we decided to avoid and support it via the main Forward+ lighting by lighting the least significant lobe with single main probe.  Same consideration was also used for the Anisotropic surface response.
 
+Channel: newmemberq-and-a
+Q: Will you guys adopt USD for asset transport?
+A: Right now the primary model/asset format is FBX.  But we use  "Asset Importer" (ASSIMP) in the model pipeline and builder, it has support for other formats.  We are added STL support, others like glTF might work (but we haven't tested and don't officially support yet).  We would like to add support for USDz assets, and we'd love to gain support for USD.  I would start this conversation in the #sig-content channel.  I am not 100% sure of the exact process but it will probably start as a RFC write up for the feature and then be discussed by the community.
+
+Channel: general
+Q: I'm assuming Wwise is only option for proper audio atm? It just seems super weird to make open source game engine but then couple it with most expensive proprietary paid audio engine
+A: 
+
+Channel: general
+Q: Is anyone using O3DE with a low spec PC?
+A: 
+    
+Channel: general
+Q: Follow up was if anyone has tried on a Cloud based VM
+A: 
+
+Channel: general
+Q: Is anyone using O3DE with a low spec PC?
+A: 
+
+Channel: general
+Q: What Graphics APIs does the engine support ? Dx12, Vulkan ?
+A: 
+
+Channel: general
+Q: Apple silicon support planned ?
+A: 
+
+Channel: general
+Q: is there a linux channel? is sig-platform it?
+A:
+
 ```
