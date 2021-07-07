@@ -100,4 +100,9 @@ A: AssetProcessor and associated tools have received substantial changes. From t
 - FBXSdk was replaced with Assimp. 
 - Its possible to script them (python)
 
+Channel: general
+
+Q: So does the Atom rendering engine support VR?
+A: VR should be possible, but I don't think anyone has tried yet.
+
 ```
