@@ -121,4 +121,13 @@ To answer @thefranke [Huawei] 's questions in order:
 - O3DE contains a fully functional job system that includes managing job dependencies. This is however not extensively used within the ECF and has known performance issues.
 - Entities are currently managed within a specific Entity Context, each with their own EBuses. There are three currently available: Game, Editor and GameUI. AzFramework::Scene has recently been upgraded and the plan for the near future is to deprecate these three, including their EBuses and have a unique Entity Context in each AzFramework::Scene.
 
+Channel: sig-core https://discord.com/channels/805939474655346758/816043622558335046/861991909706694726
+
+Q: Can entities and their components be streamed across networks or is there already a generic serialization mechanism in place to do this?
+A: Yes they can, but require the new Prefab, AzNetworking and Multiplayer. @kberg [AMZN] can provide more details.
+
+Channel: sig-core https://discord.com/channels/805939474655346758/816043622558335046/861991909706694726
+Q: Is there a workflow for streaming in general? I see there are "Scenes", but how do you deal with large-scale worlds and streaming blocks? Should scenes be split and handled with multiple scenes or is there some streaming concept in place for a single scene? Are there sub-scenes?
+A: O3DE has 2 of the 3 planned streaming layers, which are file streaming and asset streaming. File streaming purely focuses on getting files as fast as possible, while asset streaming gets assets as fast as possible. Asset streaming support assets dependencies, which means that if asset A has a dependency on asset B and C, B and C will be asynchronously loaded before A even if A is blocking. The third layer would be high level scheduling, such as being able to divide the world into smaller blocks. With asset streaming and Prefabs ability to generate multiple products the foundational tech is in place to build such scheduling, but work on the actual scheduling hasn't started yet.
+
 ```
