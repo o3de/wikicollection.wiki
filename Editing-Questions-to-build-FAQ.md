@@ -48,13 +48,13 @@ Q: Is there large world support in O3DE?
 
 A: Several foundational pieces needed are available such as asset streaming and build time processing of prefabs, but out of the box there's no functionality available that ties these pieces together to support large worlds yet. 
 
-Q:  Is there work going on towards large world support?
+Q: Is there work going on towards large world support?
 
-It's a feature that has been requested and on the AWS side there are several groups eager to work on parts of this such as large scale terrain, so there are definitely plans. Whether those plans will be worked on in the near future is something that the community will now drive though.
+A: It's a feature that has been requested and on the AWS side there are several groups eager to work on parts of this such as large scale terrain, so there are definitely plans. Whether those plans will be worked on in the near future is something that the community will now drive though.
 
 Q: So on the topic of networking. Is there a recommended player or user cap for the dedicated server?
 
-A: We had an internal project running 75 players on a single server with very little in the way of optimizations, they were actually running a 4-way cluster where two instances were for players and the other two instances load balanced several thousand AI for a total of 150 players and .. several thousand AI (I forget the exact number) The multi-server stuff is not inside O3DE at the moment, so I can confidently state 75 should be easily achievable.. we made a lot of optimizations bringing that tech into O3DE itself, when multi-server is fully up and running again I think we could break 10K players by some orders of magnitude.
+A: We had an internal project running 75 players on a single server with very little in the way of optimizations, they were actually running a 4-way cluster where two instances were for players and the other two instances load balanced several thousand AI for a total of 150 players and several thousand AI (I forget the exact number) The multi-server stuff is not inside O3DE at the moment, so I can confidently state 75 should be easily achievable.. we made a lot of optimizations bringing that tech into O3DE itself, when multi-server is fully up and running again I think we could break 10K players by some orders of magnitude.
 
 Channel: General
 
