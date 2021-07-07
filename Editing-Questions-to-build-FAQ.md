@@ -85,6 +85,5 @@ Channel: sig-content
 
 Q: Is there any functionality or optimization plan for Script Canvas? The debugging ability of Script Canvas is weak, is there a plan to optimize?
 
-A: Script Canvas in O3DE is on average about 3 times faster than it was in the previous version of Lumberyard. 
-It was changed so that when Asset Processor works on a Script Canvas graph it produces Lua code which is what the runtime uses.
+A: Script Canvas in O3DE is on average about 3 times faster than it was in the previous version of Lumberyard. It was changed so that when Asset Processor works on a Script Canvas graph it produces Lua code which is what the runtime uses.
 ```
