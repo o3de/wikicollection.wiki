@@ -130,4 +130,10 @@ Channel: sig-core
 Q: Is there a workflow for streaming in general? I see there are "Scenes", but how do you deal with large-scale worlds and streaming blocks? Should scenes be split and handled with multiple scenes or is there some streaming concept in place for a single scene? Are there sub-scenes?
 A: O3DE has 2 of the 3 planned streaming layers, which are file streaming and asset streaming. File streaming purely focuses on getting files as fast as possible, while asset streaming gets assets as fast as possible. Asset streaming support assets dependencies, which means that if asset A has a dependency on asset B and C, B and C will be asynchronously loaded before A even if A is blocking. The third layer would be high level scheduling, such as being able to divide the world into smaller blocks. With asset streaming and Prefabs ability to generate multiple products the foundational tech is in place to build such scheduling, but work on the actual scheduling hasn't started yet.
 
+Channel: sig-presentation
+Q: The pipeline of O3DE seems forward+ now, do you have any plans to add some other pipeline like deferred or RTX pipeline
+A: You are correct in your assumptions, Atom is using Forward+ with cluster tile lighting and separate passes between forward direct lighting and IBL, and doing so it does have slim deferred buffers carried out between the direct lighting pass and the IBL that can be used (and are used by the IBL, transparent passes and some of the post effects).
+We don't intend to develop full deferred pipeline, but this can be developed by the community and Atom easily supports this approach via our dynamic pass system and data driven pass system buffers.
+Regarding RTX, @AMZN DougM is the person that can give you the complete answer, but in general we are constantly working to improve our RTX usage and support and in the future having a more complete solution for RTX not only as part of the IBL.
+
 ```
