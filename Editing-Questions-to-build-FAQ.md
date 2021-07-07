@@ -102,4 +102,23 @@ Channel: general
 Q: So does the Atom rendering engine support VR?
 A: VR should be possible, but I don't think anyone has tried yet.
 
+Channel: sig-core https://discord.com/channels/805939474655346758/816043622558335046/861583704257331200
+Q: I'm coming from DOTS in Unity. 
+* Does the ECS implementation have something like archetypes/automatic memory alignment and packing? 
+* Are there specific "system" handlers and where do you control their execution order? 
+* Is the ECS implementation in O3DE strict with side-effects, or can you for instance modify pointers in a system?
+* Is there a job system in place? I.e. to manage and run multiple jobs modifying components?
+* In DOTS entities can be managed in capsuled "worlds" (like a separate database containing a subset of all entities). Does something like this exist in O3DE?
+
+A: We also currently don’t feature the full entity component system model you refer to, where components are simply state and systems contain behaviour that operates on a set of components. We have a basic entity component architecture instead, with goals to move towards something with better memory layout for high performance.
+
+To confirm and expand on what @kberg [AMZN] just said, O3DE has an Entity Component Framework (ECF), not an Entity Component System (ECS) if you permit being pedantic for a moment. The difference, imho, is that the former is approach where entities directly own and manage their components and components are both data and work units, where the latter is system where entities are a unique identifier, components are data units and systems are work units. O3DE is for the most part the is based on Object Oriented Design based so an ECF fits better but with the new Prefab system putting more emphasis on scalability and performance than was done for Slices steps are being taken to move towards an ECS.
+
+To answer @thefranke [Huawei] 's questions in order:
+- No, as stated we have an ECF. Archetypes (a.k.a. tables) are ECS specific and not part of O3DE as of right now.
+- There are now specific system handlers. The closest O3DE has is to use specific EBuses to get calls like OnTick.
+- O3DE's ECF is fully open so any objects can be modified at any time unless synchronized using mutexe and the like.
+- O3DE contains a fully functional job system that includes managing job dependencies. This is however not extensively used within the ECF and has known performance issues.
+- Entities are currently managed within a specific Entity Context, each with their own EBuses. There are three currently available: Game, Editor and GameUI. AzFramework::Scene has recently been upgraded and the plan for the near future is to deprecate these three, including their EBuses and have a unique Entity Context in each AzFramework::Scene.
+
 ```
