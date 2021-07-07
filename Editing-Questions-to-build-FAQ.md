@@ -56,4 +56,28 @@ Q: So on the topic of networking. Is there a recommended player or user cap for 
 
 A: We had an internal project running 75 players on a single server with very little in the way of optimizations, they were actually running a 4-way cluster where two instances were for players and the other two instances load balanced several thousand AI for a total of 150 players and .. several thousand AI (I forget the exact number) The multi-server stuff is not inside O3DE at the moment, so I can confidently state 75 should be easily achievable.. we made a lot of optimizations bringing that tech into O3DE itself, when multi-server is fully up and running again I think we could break 10K players by some orders of magnitude.
 
+Channel: General
+
+Q: What is the process to install and open a project?
+A: The process to install the engine is [Here](https://o3de.org/docs/welcome-guide/setup/), and once installed creating a project is [Here](https://o3de.org/docs/welcome-guide/get-started/)
+
+Channel: General
+
+Q: Is there any plans for a custom audio engine?
+A: As of this time no, but there is WWISE, and anyone can help if they want to make any tools or features for O3DE.
+
+Channel: General / sig-build
+
+Q: What are all the OS's you can build to?
+A: As of this time the supported OS's are Windows, Linux, Mac, iOS, and Android. But the support is limited until some platforms get finished up.
+
+Channel: General
+
+Q: Is this just Amazon Lumberyard re-branded?
+A: No, you can think of it as Lumberyard 2.0, but in fact it is its own engine.
+
+Channel: General / sig-build / sig-platform
+
+Q: How do I download the engine?
+A: The best way is to go [Here](https://o3de.org/docs/welcome-guide/setup/), and follow the instructions on the docs.
 ```
