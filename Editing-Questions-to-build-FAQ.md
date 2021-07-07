@@ -84,6 +84,11 @@ A: The best way is to go [Here](https://o3de.org/docs/welcome-guide/setup/), and
 Channel: sig-content
 
 Q: Is there any functionality or optimization plan for Script Canvas? The debugging ability of Script Canvas is weak, is there a plan to optimize?
-
 A: Script Canvas in O3DE is on average about 3 times faster than it was in the previous version of Lumberyard. It was changed so that when Asset Processor works on a Script Canvas graph it produces Lua code which is what the runtime uses.
+
+Channel: sig-Core
+
+Q: Can entities and their components be streamed across networks or is there already a generic serialization mechanism in place to do this?
+A: networking is now a fully streamed solution. Clients load only a fraction of the actual level upon joining a game, anything with netbinding is stripped. All net bound entities stream from server to client with latest network state. We use a specialized network serialization mechanism for now, but we'll be looking at potential unification strategies in future.
+
 ```
