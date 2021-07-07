@@ -136,4 +136,9 @@ A: You are correct in your assumptions, Atom is using Forward+ with cluster tile
 We don't intend to develop full deferred pipeline, but this can be developed by the community and Atom easily supports this approach via our dynamic pass system and data driven pass system buffers.
 Regarding RTX, @AMZN DougM is the person that can give you the complete answer, but in general we are constantly working to improve our RTX usage and support and in the future having a more complete solution for RTX not only as part of the IBL.
 
+Channel: sig-presentation
+Q: What's your purpose of Foward+ pipeline?  Is it because the consideration of Mobile rendering? Or any other reasons?
+A: The main considerations were support of wide variety of platform while maintaining high visual quality, high frame rate and (a constraint due to that) slim GBuffer.  Carrying a full blown GBuffer that can properly support what we targeted as enhance surfaces (for example BSDF with clear coat, skin etc..) would have been quite heavy on the GBuffer side or leading to other restrictions.   The slim GBuffer was originally generated to support second pass of IBL and provide minimal data required by the post effect passes.
+An example of where this come to affect is the use of clear coat - to support it via a GBuffer would require at least two more channels (passing the coefficients for another lobe) that we decided to avoid and support it via the main Forward+ lighting by lighting the least significant lobe with single main probe.  Same consideration was also used for the Anisotropic surface response.
+
 ```
