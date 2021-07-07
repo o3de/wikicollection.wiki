@@ -173,4 +173,7 @@ Channel: general
 Q: is there a linux channel? is sig-platform it?
 A:
 
+Channel: newmemberq-and-a
+Q: Should I be using the o3de.exe or Editor.exe, I have been using the editor.exe but not sure if there is a difference.
+A: 
 ```
