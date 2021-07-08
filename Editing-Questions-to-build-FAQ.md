@@ -196,3 +196,7 @@ They're not mutually exclusive, you can have for example a BlahManager singleton
 Channel: newmember-q-and-a
 Q: Is there a way to force the editor/game always run with Vulcan instead of DX12?
 A: Use the command line argument -rhi=vulkan
+
+Channel: newmember-q-and-a
+Q: I'm absolutely new at o3de so I don't really know what a builder is. A data compiler?
+A: o3de has an Asset Processor (AP) executable which convert raw assets to the final assets used by o3de runtime. Builders are the modules got plugged in to AP to process different assets. So for FBX file, we have some builders to convert it to the o3de internal asset formats for models and materials. Anyone can add a new Builder (in a gem) to convert new raw asset files to o3de assets.
