@@ -177,3 +177,10 @@ Channel: newmemberq-and-a
 Q: Should I be using the o3de.exe or Editor.exe, I have been using the editor.exe but not sure if there is a difference.
 A: 
 ```
+
+```
+Channel: Sig-Core
+Q: Is there something like a console bus
+A: AZ::EBUS:  Good for broadcast publish sub (many senders, many listeners)
+   AZ::Interface<T>:  Good to talk to a singleton that there's only ever one of
+   AZ::Event:  Good if a specific thing is going to send a message, and you want to subscribe
