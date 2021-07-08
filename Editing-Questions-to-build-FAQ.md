@@ -182,5 +182,12 @@ A:
 Channel: Sig-Core
 Q: Is there something like a console bus
 A: AZ::EBUS:  Good for broadcast publish sub (many senders, many listeners)
-   AZ::Interface<T>:  Good to talk to a singleton that there's only ever one of
+       Ebus is good for "I dont care or know who is sending the message, but when someone sends it, let me know"
+   AZ::Interface<T>:  Good to talk to a singleton that there's only ever one of 
+       interface<t> is good for "I want a pointer to the BlahManager singleton"
+       Interface<T> just allows you to register a singleton and then get a pointer to it from anywhere
    AZ::Event:  Good if a specific thing is going to send a message, and you want to subscribe
+       Event is good for "I already know whos sending the event, I have a pointer to them already, subscribe to this event that they send"
+       Event is like C# delegate/event, in that you must have the object that has the event on it to
+       subscribe to it (unlike ebus, where you subscribe to 'the bus')
+       
