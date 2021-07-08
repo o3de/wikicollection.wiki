@@ -191,3 +191,4 @@ A: AZ::EBUS:  Good for broadcast publish sub (many senders, many listeners)
        Event is like C# delegate/event, in that you must have the object that has the event on it to
        subscribe to it (unlike ebus, where you subscribe to 'the bus')
        
+They're not mutually exclusive, you can have for example a BlahManager singleton that broadcasts on an ebus AND also registers itself as Interface<IBlahManager> so that others can either talk to it via bus or do Interface<IBlahManager>::Get()->DirectCall()
