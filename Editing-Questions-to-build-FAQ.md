@@ -163,7 +163,7 @@ A:
 
 Channel: general
 Q: What Graphics APIs does the engine support ? Dx12, Vulkan ?
-A: 
+A: DX12, Vulkan and Metal.
 
 Channel: general
 Q: Apple silicon support planned ?
@@ -175,7 +175,7 @@ A:
 
 Channel: newmemberq-and-a
 Q: Should I be using the o3de.exe or Editor.exe, I have been using the editor.exe but not sure if there is a difference.
-A: 
+A: You can use either, really. o3de.exe launches Project Manager for configuring your project, which can in turn launch the Editor. Editor.exe launches Project Manger when it doesn't know which project to launch. One way to specify the project to launch when running Editor.exe is with the --project-path parameter on the command line.
 ```
 
 ```
@@ -192,3 +192,7 @@ A: AZ::EBUS:  Good for broadcast publish sub (many senders, many listeners)
        subscribe to it (unlike ebus, where you subscribe to 'the bus')
        
 They're not mutually exclusive, you can have for example a BlahManager singleton that broadcasts on an ebus AND also registers itself as Interface<IBlahManager> so that others can either talk to it via bus or do Interface<IBlahManager>::Get()->DirectCall()
+
+Channel: newmember-q-and-a
+Q: Is there a way to force the editor/game always run with Vulcan instead of DX12?
+A: Use the command line argument -rhi=vulkan
