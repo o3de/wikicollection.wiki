@@ -5,7 +5,7 @@
 > A: Normally all it takes is putting a "well formed" lua file into (Project)/Assets and then having it compile successfully
 >    make sure it has the minimal boilerplate, empty lua files will fail in AP and won't be assignable this causes it to 
 >    compile in the AP into a '.luac' compiled file. Which is then assignable. Example:
-```
-local helloworld = {}
-return helloworld
-```
+> ```
+> local helloworld = {}
+> return helloworld
+> ```
