@@ -203,6 +203,9 @@ A: o3de has an Asset Processor (AP) executable which convert raw assets to the f
 
 Channel: general
 Q: My mouse is laggy, how can I smooth it out?
-A: Create a file in the root of your o3de folder named '''user.cfg''' and add this to the file:
-```ed_useNewCameraSystem = true
-ed_useNewCameraSystemGoto = true``` 
+A: Create a file in the root of your o3de folder named *user.cfg* and add this to the file:
+ed_useNewCameraSystem = true
+ed_useNewCameraSystemGoto = true
+
+--
+AZ_CVARS (references in CameraInput.cpp) have values like LookSmoothness that can be changed to taste
