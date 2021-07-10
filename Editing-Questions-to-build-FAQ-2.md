@@ -9,3 +9,9 @@
 > local helloworld = {}
 > return helloworld
 > ```
+
+> Channel: general
+>
+> Q: How can I make the camera controls more responsive?
+>
+> A: Change the cvar for look smoothness to 8 like such: "ed_cameraSystemLookSmoothness 8" 
