@@ -213,3 +213,16 @@ AZ_CVARS (references in CameraInput.cpp) have values like LookSmoothness that ca
 Channel: newmember-q-and-a
 Q: Does this engine have any double precision coordinate support something like Unigine has?  I'm just talking CPU side.
 A: Doubles for position is not currently supported. Support for environments that require large coordinates has been discussed but no specific plans are in place at the moment. Please do stick around and advocate for the need for the feature though.
+
+Channel: newmember-q-and-a
+Q: What's the preferred way to open a project in an IDE? Using the cmake generated solutions? Or using the built-in CMake support (say, in VS Code and VS 2019)? Also, what is the recommended IDE to use? I'm assuming VS 2019, but would like to see what works best.
+
+A: Using the generated VS2019 solution is the primary approach
+
+The CMake integration in VS has been slow for big projects a couple of VS versions back, it has gotten better but still is not in-par with the VS2019 solution. The generated solution also has more settings and features, like, we inject debugging parameters in each Test target so you can run them with F5.
+
+Eventually we expect the community to add settings/improvements to other IDEs, there is already someone with a PR to improve VS Code.
+
+One of the main reasons why we choose CMake is to give developers the native experience of that platform. The best developer tools are already compatible with the "expected" toolset of that platform. So, for example, in Windows, most IDEs read MSBuild and are able to handle it. Most plugins/tools understand MSBuild. So instead of us having to make every toolset/plugin happy, we generate for the common denominator. Same in other platforms.
+
+The nice thing about CMake is that it can generate for other build tools: https://cmake.org/cmake/help/latest/manual/cmake-generators.7.html.  However, we will always focus on a "golden path" per platform which likely will be what the bigger % of developers use. Is a bit impractical to support every possible permutation, however, we could have some other paths "possible to use at your own risk".
