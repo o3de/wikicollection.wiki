@@ -209,3 +209,7 @@ ed_useNewCameraSystemGoto = true
 
 --
 AZ_CVARS (references in CameraInput.cpp) have values like LookSmoothness that can be changed to taste
+
+Channel: newmember-q-and-a
+Q: Does this engine have any double precision coordinate support something like Unigine has?  I'm just talking CPU side.
+A: Doubles for position is not currently supported. Support for environments that require large coordinates has been discussed but no specific plans are in place at the moment. Please do stick around and advocate for the need for the feature though.
