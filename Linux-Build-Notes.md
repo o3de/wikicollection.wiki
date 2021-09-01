@@ -33,7 +33,14 @@ O3DE_PATH=${HOME}/Code/o3de
 cmake --build ${O3DE_PATH}/build/linux_ninja --config profile --target Editor AssetProcessor AutomatedTesting.GameLauncher -- "$@"
 ```
 
-**Save the code blocks above to script files (*.sh) and customize them (namely, O3DE_PATH and LY_3RDPARTY_PATH)**
+**Save the code blocks above to script files (*.sh) and customize them (namely: O3DE_PATH, LY_3RDPARTY_PATH, and your specific C/CXX compiler)**
+
+Also make the files executable:
+
+```
+$ chmod +x generate.sh
+$ chmod +x build.sh
+```
 
 **Call the scripts, pass in additional parameters:**
 
