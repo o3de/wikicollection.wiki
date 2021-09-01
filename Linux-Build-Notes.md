@@ -1,7 +1,10 @@
 # Prerequisites
 Check this page: [Open 3D Engine on Linux](https://o3de.org/docs/user-guide/platforms/linux/)
+
 **Note:** The list of packages needed to build may be expanded/revised, but the list should give a good starting point.
+
 **Note:** Users have been able to use a more recent version of Clang (versions 10-12).
+
 **Note:** The following example uses Ninja (`sudo apt-get install ninja`).
 
 # Generating
