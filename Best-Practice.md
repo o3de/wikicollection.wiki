@@ -15,8 +15,6 @@
 ## android studio
 
 > NDK Version：21.4.7075529 (can be downloaded through Android studio SDKmanager)
->
-> The download info: ![image-20211103110752873](../MarkdownPicBed_local/2021_11_03_030754731.png)
 
 ## Third Party
 
